@@ -1,9 +1,12 @@
 ---
-titulo: "Notícia de teste do Portal Ovinos"
-resumo: "Texto de exemplo para validar o layout do portal."
+titulo: "Exemplo: primeira notícia do Portal Ovinos"
+resumo: "Texto de exemplo para validar o layout e o schema do portal."
 data: 2026-12-04
-categoria: "Brasil"
+categoria: mercado
+escopo: brasil
+regiao: sul
+produto: [carne]
 fonte: "Portal Ovinos"
 ---
 
-Este é um texto de teste. Vamos substituí-lo pelas notícias reais do mercado de ovinos.
+Conteúdo de exemplo da notícia. Substitua por texto real depois.
