@@ -1,14 +1,36 @@
 ---
 import { categorias } from '../data/taxonomia';
-const { titulo = 'Portal Ovinos', descricao = 'Notícias do mercado de ovinos no Brasil e no mundo' } = Astro.props;
+import { url } from '../utils/url';
+
+const {
+  titulo = 'Portal Ovinos',
+  descricao = 'Notícias do mercado de ovinos no Brasil e no mundo',
+  tipo = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={descricao} />
     <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title="Portal Ovinos" href={url('/rss.xml')} />
+
+    <meta property="og:site_name" content="Portal Ovinos" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+
     <style is:global>
       body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #fafaf7; }
       header { background: #2f4f2f; padding: 1rem; }
@@ -21,18 +43,21 @@ const { titulo = 'Portal Ovinos', descricao = 'Notícias do mercado de ovinos no
       .meta { color: #666; font-size: .85rem; }
       .meta a { color: #2f4f2f; }
       footer { text-align: center; color: #888; padding: 2rem; font-size: .85rem; }
+      footer a { color: #888; }
     </style>
   </head>
   <body>
     <header>
-      <a class="logo" href="/">🐑 Portal Ovinos</a>
+      <a class="logo" href={url('/')}>🐑 Portal Ovinos</a>
       <nav>
         {Object.entries(categorias).map(([id, c]) => (
-          <a href={`/categoria/${id}`}>{c.nome}</a>
+          <a href={url(`/categoria/${id}/`)}>{c.nome}</a>
         ))}
       </nav>
     </header>
     <main><slot /></main>
-    <footer>© {new Date().getFullYear()} Portal Ovinos</footer>
+    <footer>
+      © {new Date().getFullYear()} Portal Ovinos · <a href={url('/rss.xml')}>RSS</a>
+    </footer>
   </body>
 </html>

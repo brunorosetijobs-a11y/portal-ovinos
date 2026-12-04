@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { categorias } from '../../data/taxonomia';
+import { url } from '../../utils/url';
 
 export async function getStaticPaths() {
   const noticias = await getCollection('noticias');
@@ -12,9 +13,9 @@ const { n } = Astro.props;
 const { Content } = await render(n);
 const cat = categorias[n.data.categoria];
 ---
-<Base titulo={`${n.data.titulo} | Portal Ovinos`} descricao={n.data.resumo}>
+<Base titulo={`${n.data.titulo} | Portal Ovinos`} descricao={n.data.resumo} tipo="article">
   <p class="meta">
-    <a href={`/categoria/${n.data.categoria}`}>{cat.nome}</a>
+    <a href={url(`/categoria/${n.data.categoria}/`)}>{cat.nome}</a>
     · {n.data.escopo === 'mundo' ? 'Mundo' : 'Brasil'}
     · {n.data.data.toLocaleDateString('pt-BR')}
   </p>
