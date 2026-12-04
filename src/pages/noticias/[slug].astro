@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const noticias = await getCollection('noticias');
+  return noticias.map((n) => ({ params: { slug: n.id }, props: { n } }));
+}
+
+const { n } = Astro.props;
+const { Content } = await render(n);
+---
+<Base titulo={`${n.data.titulo} | Portal Ovinos`} descricao={n.data.resumo}>
+  <p class="meta">{n.data.categoria} · {n.data.data.toLocaleDateString('pt-BR')}</p>
+  <h1>{n.data.titulo}</h1>
+  <Content />
+  {n.data.fonte && <p class="meta">Fonte: {n.data.fonte}</p>}
+</Base>

@@ -1,16 +1,17 @@
 ---
----
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const noticias = (await getCollection('noticias'))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+---
+<Base>
+  <h1>Últimas notícias</h1>
+  {noticias.map((n) => (
+    <article class="card">
+      <p class="meta">{n.data.categoria} · {n.data.data.toLocaleDateString('pt-BR')}</p>
+      <h2><a href={`/noticias/${n.id}`}>{n.data.titulo}</a></h2>
+      <p>{n.data.resumo}</p>
+    </article>
+  ))}
+</Base>
