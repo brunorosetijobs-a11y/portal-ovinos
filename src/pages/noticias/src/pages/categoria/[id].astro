@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NoticiaCard from '../../components/NoticiaCard.astro';
+import { categorias, categoriaIds } from '../../data/taxonomia';
+
+export function getStaticPaths() {
+  return categoriaIds.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const cat = categorias[id as keyof typeof categorias];
+const noticias = (await getCollection('noticias', (n) => n.data.categoria === id))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+---
+<Base titulo={`${cat.nome} | Portal Ovinos`} descricao={cat.descricao}>
+  <h1>{cat.nome}</h1>
+  <p class="meta">{cat.descricao}</p>
+  {noticias.length === 0
+    ? <p>Nenhuma notícia nesta categoria ainda.</p>
+    : noticias.map((n) => <NoticiaCard n={n} />)}
+</Base>

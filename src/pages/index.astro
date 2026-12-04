@@ -1,17 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import NoticiaCard from '../components/NoticiaCard.astro';
 
 const noticias = (await getCollection('noticias'))
   .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 ---
 <Base>
   <h1>Últimas notícias</h1>
-  {noticias.map((n) => (
-    <article class="card">
-      <p class="meta">{n.data.categoria} · {n.data.data.toLocaleDateString('pt-BR')}</p>
-      <h2><a href={`/noticias/${n.id}`}>{n.data.titulo}</a></h2>
-      <p>{n.data.resumo}</p>
-    </article>
-  ))}
+  {noticias.map((n) => <NoticiaCard n={n} />)}
 </Base>
