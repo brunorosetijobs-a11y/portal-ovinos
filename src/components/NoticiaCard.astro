@@ -1,14 +1,15 @@
 ---
 import { categorias } from '../data/taxonomia';
+import { url } from '../utils/url';
 const { n } = Astro.props;
 const cat = categorias[n.data.categoria as keyof typeof categorias];
 ---
 <article class="card">
   <p class="meta">
-    <a href={`/categoria/${n.data.categoria}`}>{cat.nome}</a>
+    <a href={url(`/categoria/${n.data.categoria}/`)}>{cat.nome}</a>
     · {n.data.escopo === 'mundo' ? 'Mundo' : 'Brasil'}
     · {n.data.data.toLocaleDateString('pt-BR')}
   </p>
-  <h2><a href={`/noticias/${n.id}`}>{n.data.titulo}</a></h2>
+  <h2><a href={url(`/noticias/${n.id}/`)}>{n.data.titulo}</a></h2>
   <p>{n.data.resumo}</p>
 </article>
