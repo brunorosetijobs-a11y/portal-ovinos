@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# env (o .env.example pode ser versionado)
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+# sistema
+Thumbs.db
