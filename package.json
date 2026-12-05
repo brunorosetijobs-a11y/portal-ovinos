@@ -15,5 +15,8 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.11"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "^5.12.1"
   }
 }
